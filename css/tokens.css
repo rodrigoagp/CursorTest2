@@ -1,0 +1,101 @@
+/**
+ * iOS 26 Tahoe — Liquid Glass Design Tokens
+ * Color tinting, blur radii, lighting, and semantic surfaces.
+ */
+
+:root {
+  /* ── Light source (locked top-left, 35°) ── */
+  --glass-light-angle: 145deg;
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-highlight-soft: rgba(255, 255, 255, 0.28);
+  --glass-shadow: rgba(0, 0, 0, 0.12);
+  --glass-shadow-deep: rgba(0, 0, 0, 0.22);
+
+  /* ── Tint levels ── */
+  --glass-tint-none: rgba(255, 255, 255, 0.04);
+  --glass-tint-subtle: rgba(255, 255, 255, 0.08);
+  --glass-tint-moderate: rgba(255, 255, 255, 0.14);
+  --glass-tint-strong: rgba(255, 255, 255, 0.22);
+  --glass-tint-intense: rgba(255, 255, 255, 0.32);
+
+  /* ── Blur by role ── */
+  --glass-blur-xs: 8px;
+  --glass-blur-sm: 16px;
+  --glass-blur-md: 24px;
+  --glass-blur-lg: 40px;
+  --glass-blur-xl: 64px;
+
+  /* ── Border & radius ── */
+  --glass-border: rgba(255, 255, 255, 0.38);
+  --glass-border-subtle: rgba(255, 255, 255, 0.18);
+  --glass-radius-sm: 12px;
+  --glass-radius-md: 20px;
+  --glass-radius-lg: 28px;
+  --glass-radius-xl: 36px;
+  --glass-radius-pill: 999px;
+
+  /* ── Typography ── */
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, monospace;
+
+  /* ── Light mode palette ── */
+  --text-primary: rgba(0, 0, 0, 0.88);
+  --text-secondary: rgba(0, 0, 0, 0.55);
+  --text-tertiary: rgba(0, 0, 0, 0.35);
+  --accent-blue: #007aff;
+  --accent-teal: #32ade6;
+  --accent-purple: #af52de;
+  --accent-pink: #ff2d55;
+  --accent-orange: #ff9500;
+  --accent-green: #34c759;
+
+  /* ── Motion ── */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 320ms;
+  --duration-slow: 560ms;
+}
+
+[data-theme="dark"] {
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-highlight-soft: rgba(255, 255, 255, 0.06);
+  --glass-shadow: rgba(0, 0, 0, 0.35);
+  --glass-shadow-deep: rgba(0, 0, 0, 0.55);
+
+  --glass-tint-none: rgba(255, 255, 255, 0.03);
+  --glass-tint-subtle: rgba(255, 255, 255, 0.06);
+  --glass-tint-moderate: rgba(255, 255, 255, 0.10);
+  --glass-tint-strong: rgba(255, 255, 255, 0.16);
+  --glass-tint-intense: rgba(255, 255, 255, 0.24);
+
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+
+  --text-primary: rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.62);
+  --text-tertiary: rgba(255, 255, 255, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-tint-moderate: rgba(240, 240, 245, 0.95);
+    --glass-tint-strong: rgba(235, 235, 240, 0.98);
+    --glass-blur-md: 0px;
+    --glass-blur-lg: 0px;
+  }
+
+  [data-theme="dark"] {
+    --glass-tint-moderate: rgba(28, 28, 30, 0.95);
+    --glass-tint-strong: rgba(22, 22, 24, 0.98);
+  }
+}
