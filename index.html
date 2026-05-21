@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Personal finance tracker with macOS Tahoe glass design" />
+  <meta name="theme-color" content="#0a0a12" />
+  <title>Glass Finance — Personal Tracker</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/finance.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__mesh"></div>
+    <div class="ambient__orb ambient__orb--1"></div>
+    <div class="ambient__orb ambient__orb--2"></div>
+    <div class="ambient__orb ambient__orb--3"></div>
+    <div class="ambient__grain"></div>
+  </div>
+
+  <div class="app finance-app">
+    <header class="finance-header glass glass--strong">
+      <div class="finance-header__brand">
+        <span class="finance-header__logo" aria-hidden="true">◆</span>
+        <div>
+          <h1 class="finance-header__title">Glass Finance</h1>
+          <p class="finance-header__subtitle">Personal money tracker</p>
+        </div>
+      </div>
+      <div class="finance-header__actions">
+        <button class="nav-bar__btn" id="theme-toggle" aria-label="Toggle light/dark mode">☀</button>
+        <button class="btn btn--primary glass glass--subtle" id="add-transaction-btn">
+          <span aria-hidden="true">+</span> Add
+        </button>
+      </div>
+    </header>
+
+    <nav class="finance-nav glass glass--subtle" aria-label="App sections">
+      <button class="finance-nav__btn" data-view="dashboard" aria-current="page">
+        <span class="finance-nav__icon" aria-hidden="true">▦</span>
+        Dashboard
+      </button>
+      <button class="finance-nav__btn" data-view="transactions">
+        <span class="finance-nav__icon" aria-hidden="true">☰</span>
+        Transactions
+      </button>
+      <button class="finance-nav__btn" data-view="categories">
+        <span class="finance-nav__icon" aria-hidden="true">◫</span>
+        Categories
+      </button>
+      <button class="finance-nav__btn" data-view="charts">
+        <span class="finance-nav__icon" aria-hidden="true">◔</span>
+        Charts
+      </button>
+    </nav>
+
+    <main class="finance-main">
+      <!-- Dashboard -->
+      <section class="view view--active" id="view-dashboard" aria-labelledby="dash-title">
+        <div class="section__header">
+          <h2 class="section__title" id="dash-title">Dashboard</h2>
+          <span class="section__caption" id="dash-month-label"></span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card glass glass--strong">
+            <span class="stat-card__label">Total Balance</span>
+            <span class="stat-card__value" id="stat-balance">$0</span>
+            <span class="stat-card__hint">All time</span>
+          </div>
+          <div class="stat-card glass glass--strong stat-card--income">
+            <span class="stat-card__label">Monthly Income</span>
+            <span class="stat-card__value" id="stat-income">$0</span>
+            <span class="stat-card__hint">This month</span>
+          </div>
+          <div class="stat-card glass glass--strong stat-card--expense">
+            <span class="stat-card__label">Monthly Expenses</span>
+            <span class="stat-card__value" id="stat-expenses">$0</span>
+            <span class="stat-card__hint">This month</span>
+          </div>
+          <div class="stat-card glass glass--strong stat-card--savings">
+            <span class="stat-card__label">Savings</span>
+            <span class="stat-card__value" id="stat-savings">$0</span>
+            <span class="stat-card__hint">Income − expenses</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section__header">
+            <h3 class="section__title section__title--sm">Recent Transactions</h3>
+            <button class="link-btn" data-view-link="transactions">View all</button>
+          </div>
+          <div class="glass glass--strong transaction-list" id="recent-transactions"></div>
+        </div>
+      </section>
+
+      <!-- Transactions -->
+      <section class="view" id="view-transactions" aria-labelledby="tx-title" hidden>
+        <div class="section__header">
+          <h2 class="section__title" id="tx-title">Transactions</h2>
+          <span class="section__caption" id="tx-count"></span>
+        </div>
+
+        <div class="toolbar glass glass--subtle">
+          <div class="glass-search toolbar__search">
+            <span class="glass-search__icon" aria-hidden="true">⌕</span>
+            <input type="search" id="tx-search" placeholder="Search transactions…" aria-label="Search transactions" />
+          </div>
+          <select class="glass-select" id="tx-filter-type" aria-label="Filter by type">
+            <option value="all">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <select class="glass-select" id="tx-filter-category" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+
+        <div class="glass glass--strong transaction-table-wrap">
+          <table class="transaction-table" id="transaction-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th class="col-amount">Amount</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-table-body"></tbody>
+          </table>
+          <div class="empty-state" id="tx-empty" hidden>
+            <p>No transactions found</p>
+            <button class="btn btn--ghost" id="tx-empty-add">Add your first transaction</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="view" id="view-categories" aria-labelledby="cat-title" hidden>
+        <div class="section__header">
+          <h2 class="section__title" id="cat-title">Categories</h2>
+          <span class="section__caption">Default spending & income groups</span>
+        </div>
+
+        <div class="category-grid" id="category-grid"></div>
+      </section>
+
+      <!-- Charts -->
+      <section class="view" id="view-charts" aria-labelledby="charts-title" hidden>
+        <div class="section__header">
+          <h2 class="section__title" id="charts-title">Charts</h2>
+          <span class="section__caption">Monthly overview</span>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card glass glass--strong">
+            <h3 class="chart-card__title">Income vs Expenses</h3>
+            <p class="chart-card__subtitle">Last 6 months</p>
+            <canvas id="chart-bars" class="chart-canvas" aria-label="Bar chart of income versus expenses"></canvas>
+          </div>
+          <div class="chart-card glass glass--strong">
+            <h3 class="chart-card__title">Expenses by Category</h3>
+            <p class="chart-card__subtitle">Current month</p>
+            <canvas id="chart-donut" class="chart-canvas" aria-label="Donut chart of expenses by category"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Glass Finance · Data stored locally in your browser</p>
+    </footer>
+  </div>
+
+  <!-- Transaction modal -->
+  <dialog class="modal glass glass--strong" id="transaction-modal" aria-labelledby="modal-title">
+    <form id="transaction-form" method="dialog">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-title">Add Transaction</h2>
+        <button type="button" class="modal__close" id="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="form-grid">
+        <label class="form-field form-field--full">
+          <span class="form-label">Title</span>
+          <input class="glass-input" type="text" name="title" required placeholder="e.g. Grocery run" />
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Amount</span>
+          <input class="glass-input" type="number" name="amount" required min="0.01" step="0.01" placeholder="0.00" />
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Type</span>
+          <select class="glass-select glass-select--full" name="type" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Category</span>
+          <select class="glass-select glass-select--full" name="category" required id="form-category"></select>
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Date</span>
+          <input class="glass-input" type="date" name="date" required id="form-date" />
+        </label>
+      </div>
+
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn--primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirm -->
+  <dialog class="modal modal--sm glass glass--strong" id="delete-modal" aria-labelledby="delete-title">
+    <div class="modal__header">
+      <h2 class="modal__title" id="delete-title">Delete Transaction?</h2>
+      <button type="button" class="modal__close" id="delete-close" aria-label="Close">×</button>
+    </div>
+    <p class="modal__text" id="delete-text">This action cannot be undone.</p>
+    <div class="modal__actions">
+      <button type="button" class="btn btn--ghost" id="delete-cancel">Cancel</button>
+      <button type="button" class="btn btn--danger" id="delete-confirm">Delete</button>
+    </div>
+  </dialog>
+
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
